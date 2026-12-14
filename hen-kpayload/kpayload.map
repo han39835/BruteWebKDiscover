@@ -1,0 +1,957 @@
+
+Merging program properties
+
+Updated property 0xc0010002 (0x1) to merge build/offsets/1000.o (0x0) and build/fpkg.o (0x1)
+
+Discarded input sections
+
+ .text          0x0000000000000000        0x0 build/offsets/1000.o
+ .comment       0x0000000000000000       0x1c build/offsets/1000.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1000.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1000.o
+ .text          0x0000000000000000        0x0 build/offsets/1001.o
+ .comment       0x0000000000000000       0x1c build/offsets/1001.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1001.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1001.o
+ .text          0x0000000000000000        0x0 build/offsets/1050.o
+ .comment       0x0000000000000000       0x1c build/offsets/1050.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1050.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1050.o
+ .text          0x0000000000000000        0x0 build/offsets/1070.o
+ .comment       0x0000000000000000       0x1c build/offsets/1070.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1070.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1070.o
+ .text          0x0000000000000000        0x0 build/offsets/1071.o
+ .comment       0x0000000000000000       0x1c build/offsets/1071.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1071.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1071.o
+ .text          0x0000000000000000        0x0 build/offsets/1100.o
+ .comment       0x0000000000000000       0x1c build/offsets/1100.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1100.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1100.o
+ .text          0x0000000000000000        0x0 build/offsets/1102.o
+ .comment       0x0000000000000000       0x1c build/offsets/1102.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1102.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1102.o
+ .text          0x0000000000000000        0x0 build/offsets/1150.o
+ .comment       0x0000000000000000       0x1c build/offsets/1150.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1150.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1150.o
+ .text          0x0000000000000000        0x0 build/offsets/1152.o
+ .comment       0x0000000000000000       0x1c build/offsets/1152.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1152.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1152.o
+ .text          0x0000000000000000        0x0 build/offsets/1200.o
+ .comment       0x0000000000000000       0x1c build/offsets/1200.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1200.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1200.o
+ .text          0x0000000000000000        0x0 build/offsets/1202.o
+ .comment       0x0000000000000000       0x1c build/offsets/1202.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1202.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1202.o
+ .text          0x0000000000000000        0x0 build/offsets/1250.o
+ .comment       0x0000000000000000       0x1c build/offsets/1250.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1250.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1250.o
+ .text          0x0000000000000000        0x0 build/offsets/1252.o
+ .comment       0x0000000000000000       0x1c build/offsets/1252.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1252.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1252.o
+ .text          0x0000000000000000        0x0 build/offsets/1300.o
+ .comment       0x0000000000000000       0x1c build/offsets/1300.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1300.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1300.o
+ .text          0x0000000000000000        0x0 build/offsets/1302.o
+ .comment       0x0000000000000000       0x1c build/offsets/1302.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1302.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1302.o
+ .text          0x0000000000000000        0x0 build/offsets/1304.o
+ .comment       0x0000000000000000       0x1c build/offsets/1304.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1304.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1304.o
+ .text          0x0000000000000000        0x0 build/offsets/1350.o
+ .comment       0x0000000000000000       0x1c build/offsets/1350.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1350.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1350.o
+ .text          0x0000000000000000        0x0 build/offsets/1352.o
+ .comment       0x0000000000000000       0x1c build/offsets/1352.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1352.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1352.o
+ .text          0x0000000000000000        0x0 build/offsets/1400.o
+ .comment       0x0000000000000000       0x1c build/offsets/1400.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1400.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1400.o
+ .text          0x0000000000000000        0x0 build/offsets/1402.o
+ .comment       0x0000000000000000       0x1c build/offsets/1402.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1402.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1402.o
+ .text          0x0000000000000000        0x0 build/offsets/1404.o
+ .comment       0x0000000000000000       0x1c build/offsets/1404.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/1404.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/1404.o
+ .text          0x0000000000000000        0x0 build/offsets/474.o
+ .comment       0x0000000000000000       0x1c build/offsets/474.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/474.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/474.o
+ .text          0x0000000000000000        0x0 build/offsets/500.o
+ .comment       0x0000000000000000       0x1c build/offsets/500.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/500.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/500.o
+ .text          0x0000000000000000        0x0 build/offsets/501.o
+ .comment       0x0000000000000000       0x1c build/offsets/501.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/501.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/501.o
+ .text          0x0000000000000000        0x0 build/offsets/503.o
+ .comment       0x0000000000000000       0x1c build/offsets/503.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/503.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/503.o
+ .text          0x0000000000000000        0x0 build/offsets/505.o
+ .comment       0x0000000000000000       0x1c build/offsets/505.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/505.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/505.o
+ .text          0x0000000000000000        0x0 build/offsets/507.o
+ .comment       0x0000000000000000       0x1c build/offsets/507.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/507.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/507.o
+ .text          0x0000000000000000        0x0 build/offsets/550.o
+ .comment       0x0000000000000000       0x1c build/offsets/550.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/550.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/550.o
+ .text          0x0000000000000000        0x0 build/offsets/553.o
+ .comment       0x0000000000000000       0x1c build/offsets/553.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/553.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/553.o
+ .text          0x0000000000000000        0x0 build/offsets/555.o
+ .comment       0x0000000000000000       0x1c build/offsets/555.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/555.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/555.o
+ .text          0x0000000000000000        0x0 build/offsets/556.o
+ .comment       0x0000000000000000       0x1c build/offsets/556.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/556.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/556.o
+ .text          0x0000000000000000        0x0 build/offsets/600.o
+ .comment       0x0000000000000000       0x1c build/offsets/600.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/600.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/600.o
+ .text          0x0000000000000000        0x0 build/offsets/602.o
+ .comment       0x0000000000000000       0x1c build/offsets/602.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/602.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/602.o
+ .text          0x0000000000000000        0x0 build/offsets/620.o
+ .comment       0x0000000000000000       0x1c build/offsets/620.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/620.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/620.o
+ .text          0x0000000000000000        0x0 build/offsets/650.o
+ .comment       0x0000000000000000       0x1c build/offsets/650.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/650.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/650.o
+ .text          0x0000000000000000        0x0 build/offsets/651.o
+ .comment       0x0000000000000000       0x1c build/offsets/651.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/651.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/651.o
+ .text          0x0000000000000000        0x0 build/offsets/670.o
+ .comment       0x0000000000000000       0x1c build/offsets/670.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/670.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/670.o
+ .text          0x0000000000000000        0x0 build/offsets/671.o
+ .comment       0x0000000000000000       0x1c build/offsets/671.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/671.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/671.o
+ .text          0x0000000000000000        0x0 build/offsets/672.o
+ .comment       0x0000000000000000       0x1c build/offsets/672.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/672.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/672.o
+ .text          0x0000000000000000        0x0 build/offsets/700.o
+ .comment       0x0000000000000000       0x1c build/offsets/700.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/700.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/700.o
+ .text          0x0000000000000000        0x0 build/offsets/701.o
+ .comment       0x0000000000000000       0x1c build/offsets/701.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/701.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/701.o
+ .text          0x0000000000000000        0x0 build/offsets/702.o
+ .comment       0x0000000000000000       0x1c build/offsets/702.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/702.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/702.o
+ .text          0x0000000000000000        0x0 build/offsets/750.o
+ .comment       0x0000000000000000       0x1c build/offsets/750.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/750.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/750.o
+ .text          0x0000000000000000        0x0 build/offsets/751.o
+ .comment       0x0000000000000000       0x1c build/offsets/751.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/751.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/751.o
+ .text          0x0000000000000000        0x0 build/offsets/755.o
+ .comment       0x0000000000000000       0x1c build/offsets/755.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/755.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/755.o
+ .text          0x0000000000000000        0x0 build/offsets/800.o
+ .comment       0x0000000000000000       0x1c build/offsets/800.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/800.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/800.o
+ .text          0x0000000000000000        0x0 build/offsets/801.o
+ .comment       0x0000000000000000       0x1c build/offsets/801.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/801.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/801.o
+ .text          0x0000000000000000        0x0 build/offsets/803.o
+ .comment       0x0000000000000000       0x1c build/offsets/803.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/803.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/803.o
+ .text          0x0000000000000000        0x0 build/offsets/850.o
+ .comment       0x0000000000000000       0x1c build/offsets/850.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/850.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/850.o
+ .text          0x0000000000000000        0x0 build/offsets/852.o
+ .comment       0x0000000000000000       0x1c build/offsets/852.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/852.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/852.o
+ .text          0x0000000000000000        0x0 build/offsets/900.o
+ .comment       0x0000000000000000       0x1c build/offsets/900.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/900.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/900.o
+ .text          0x0000000000000000        0x0 build/offsets/903.o
+ .comment       0x0000000000000000       0x1c build/offsets/903.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/903.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/903.o
+ .text          0x0000000000000000        0x0 build/offsets/904.o
+ .comment       0x0000000000000000       0x1c build/offsets/904.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/904.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/904.o
+ .text          0x0000000000000000        0x0 build/offsets/950.o
+ .comment       0x0000000000000000       0x1c build/offsets/950.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/950.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/950.o
+ .text          0x0000000000000000        0x0 build/offsets/951.o
+ .comment       0x0000000000000000       0x1c build/offsets/951.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/951.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/951.o
+ .text          0x0000000000000000        0x0 build/offsets/960.o
+ .comment       0x0000000000000000       0x1c build/offsets/960.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets/960.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets/960.o
+ .text          0x0000000000000000        0x0 build/fpkg.o
+ .comment       0x0000000000000000       0x1c build/fpkg.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/fpkg.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/fpkg.o
+ .eh_frame      0x0000000000000000      0x1b0 build/fpkg.o
+ .text          0x0000000000000000        0x0 build/fself.o
+ .comment       0x0000000000000000       0x1c build/fself.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/fself.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/fself.o
+ .eh_frame      0x0000000000000000      0x178 build/fself.o
+ .text          0x0000000000000000       0xe8 build/hooks.o
+ .comment       0x0000000000000000       0x1c build/hooks.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/hooks.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/hooks.o
+ .eh_frame      0x0000000000000000      0x280 build/hooks.o
+ .text          0x0000000000000000        0x3 build/main.o
+ .comment       0x0000000000000000       0x1c build/main.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/main.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/main.o
+ .eh_frame      0x0000000000000000      0x100 build/main.o
+ .text          0x0000000000000000        0x0 build/offsets_file.o
+ .comment       0x0000000000000000       0x1c build/offsets_file.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/offsets_file.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/offsets_file.o
+ .eh_frame      0x0000000000000000       0x30 build/offsets_file.o
+ .text          0x0000000000000000        0x0 build/patch.o
+ .comment       0x0000000000000000       0x1c build/patch.o
+ .note.GNU-stack
+                0x0000000000000000        0x0 build/patch.o
+ .note.gnu.property
+                0x0000000000000000       0x30 build/patch.o
+ .eh_frame      0x0000000000000000      0x1e0 build/patch.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD build/offsets/1000.o
+LOAD build/offsets/1001.o
+LOAD build/offsets/1050.o
+LOAD build/offsets/1070.o
+LOAD build/offsets/1071.o
+LOAD build/offsets/1100.o
+LOAD build/offsets/1102.o
+LOAD build/offsets/1150.o
+LOAD build/offsets/1152.o
+LOAD build/offsets/1200.o
+LOAD build/offsets/1202.o
+LOAD build/offsets/1250.o
+LOAD build/offsets/1252.o
+LOAD build/offsets/1300.o
+LOAD build/offsets/1302.o
+LOAD build/offsets/1304.o
+LOAD build/offsets/1350.o
+LOAD build/offsets/1352.o
+LOAD build/offsets/1400.o
+LOAD build/offsets/1402.o
+LOAD build/offsets/1404.o
+LOAD build/offsets/474.o
+LOAD build/offsets/500.o
+LOAD build/offsets/501.o
+LOAD build/offsets/503.o
+LOAD build/offsets/505.o
+LOAD build/offsets/507.o
+LOAD build/offsets/550.o
+LOAD build/offsets/553.o
+LOAD build/offsets/555.o
+LOAD build/offsets/556.o
+LOAD build/offsets/600.o
+LOAD build/offsets/602.o
+LOAD build/offsets/620.o
+LOAD build/offsets/650.o
+LOAD build/offsets/651.o
+LOAD build/offsets/670.o
+LOAD build/offsets/671.o
+LOAD build/offsets/672.o
+LOAD build/offsets/700.o
+LOAD build/offsets/701.o
+LOAD build/offsets/702.o
+LOAD build/offsets/750.o
+LOAD build/offsets/751.o
+LOAD build/offsets/755.o
+LOAD build/offsets/800.o
+LOAD build/offsets/801.o
+LOAD build/offsets/803.o
+LOAD build/offsets/850.o
+LOAD build/offsets/852.o
+LOAD build/offsets/900.o
+LOAD build/offsets/903.o
+LOAD build/offsets/904.o
+LOAD build/offsets/950.o
+LOAD build/offsets/951.o
+LOAD build/offsets/960.o
+LOAD build/fpkg.o
+LOAD build/fself.o
+LOAD build/hooks.o
+LOAD build/main.o
+LOAD build/offsets_file.o
+LOAD build/patch.o
+                0x0000000000000000                . = 0x0
+
+.payload_header
+                0x0000000000000000       0x10
+ *(.payload_header)
+ .payload_header
+                0x0000000000000000       0x10 build/main.o
+                0x0000000000000000                payload_header
+                0x0000000000000010                . = ALIGN (0x8)
+
+.payload_code   0x0000000000000010     0x2708
+ *(.payload_code)
+ .payload_code  0x0000000000000010      0x6de build/fpkg.o
+                0x0000000000000010                my_sceSblKeymgrSetKeyStorage__sceSblDriverSendMsg
+                0x00000000000000f4                my_mountpfs__sceSblPfsSetKeys
+                0x000000000000053c                my_sceSblKeymgrSmCallfunc_npdrm_decrypt_rif_new
+                0x00000000000005c9                my_sceSblKeymgrSmCallfunc_npdrm_decrypt_isolated_rif
+                0x0000000000000615                install_fpkg_hooks
+ .payload_code  0x00000000000006ee      0x576 build/fself.o
+                0x0000000000000727                my_sceSblAuthMgrVerifyHeader
+                0x0000000000000823                my_sceSblAuthMgrIsLoadable__sceSblACMgrGetPathId
+                0x0000000000000861                my_sceSblAuthMgrSmLoadSelfSegment__sceSblServiceMailbox
+                0x00000000000008b0                my_sceSblAuthMgrIsLoadable2
+                0x0000000000000a72                my_sceSblAuthMgrSmLoadSelfBlock__sceSblServiceMailbox
+                0x0000000000000b8b                install_fself_hooks
+ .payload_code  0x0000000000000c64      0x748 build/hooks.o
+                0x0000000000000c64                sys_jailbreak
+                0x0000000000000d15                sys_proc_list
+                0x0000000000000dbd                proc_find_by_pid
+                0x0000000000000dd8                proc_rw_mem
+                0x0000000000000eb9                sys_proc_rw
+                0x0000000000000ef8                sys_dynlib_load_prx_hook
+                0x0000000000001187                install_syscall
+                0x00000000000011bf                get_syscall
+                0x00000000000011cf                sys_proc_vm_map_handle
+                0x00000000000012d1                sys_proc_cmd
+                0x0000000000001307                install_nobd_syscall_hooks
+                0x0000000000001336                install_syscall_hooks
+ .payload_code  0x00000000000013ac      0x562 build/main.o
+                0x00000000000013ac                resolve_kdlsym
+                0x000000000000165a                my_entrypoint
+                0x000000000000170e                my_hex_to_int
+                0x000000000000173d                my_is_space
+                0x0000000000001754                my_strlen
+                0x0000000000001764                pattern_scan
+                0x00000000000018f7                pattern_scan_offset
+ .payload_code  0x000000000000190e      0x3f1 build/offsets_file.o
+                0x000000000000190e                get_offsets_for_fw
+ .payload_code  0x0000000000001cff      0xa17 build/patch.o
+                0x0000000000001f6c                shellcore_patch
+                0x000000000000233c                shellui_patch
+                0x00000000000025c4                remoteplay_patch
+                0x00000000000026bd                apply_patches
+                0x00000000000026c9                install_patches
+                0x0000000000002718                . = ALIGN (0x8)
+ *fill*         0x0000000000002716        0x2 
+
+.payload_rdata  0x0000000000002720     0x5a28
+ *(.payload_rdata .rodata*)
+ .payload_rdata
+                0x0000000000002720      0x164 build/offsets/1000.o
+                0x0000000000002720                offsets_1000
+ *fill*         0x0000000000002884       0x1c 
+ .payload_rdata
+                0x00000000000028a0      0x164 build/offsets/1001.o
+                0x00000000000028a0                offsets_1001
+ *fill*         0x0000000000002a04       0x1c 
+ .payload_rdata
+                0x0000000000002a20      0x164 build/offsets/1050.o
+                0x0000000000002a20                offsets_1050
+ *fill*         0x0000000000002b84       0x1c 
+ .payload_rdata
+                0x0000000000002ba0      0x164 build/offsets/1070.o
+                0x0000000000002ba0                offsets_1070
+ *fill*         0x0000000000002d04       0x1c 
+ .payload_rdata
+                0x0000000000002d20      0x164 build/offsets/1071.o
+                0x0000000000002d20                offsets_1071
+ *fill*         0x0000000000002e84       0x1c 
+ .payload_rdata
+                0x0000000000002ea0      0x164 build/offsets/1100.o
+                0x0000000000002ea0                offsets_1100
+ *fill*         0x0000000000003004       0x1c 
+ .payload_rdata
+                0x0000000000003020      0x164 build/offsets/1102.o
+                0x0000000000003020                offsets_1102
+ *fill*         0x0000000000003184       0x1c 
+ .payload_rdata
+                0x00000000000031a0      0x164 build/offsets/1150.o
+                0x00000000000031a0                offsets_1150
+ *fill*         0x0000000000003304       0x1c 
+ .payload_rdata
+                0x0000000000003320      0x164 build/offsets/1152.o
+                0x0000000000003320                offsets_1152
+ *fill*         0x0000000000003484       0x1c 
+ .payload_rdata
+                0x00000000000034a0      0x164 build/offsets/1200.o
+                0x00000000000034a0                offsets_1200
+ *fill*         0x0000000000003604       0x1c 
+ .payload_rdata
+                0x0000000000003620      0x164 build/offsets/1202.o
+                0x0000000000003620                offsets_1202
+ *fill*         0x0000000000003784       0x1c 
+ .payload_rdata
+                0x00000000000037a0      0x164 build/offsets/1250.o
+                0x00000000000037a0                offsets_1250
+ *fill*         0x0000000000003904       0x1c 
+ .payload_rdata
+                0x0000000000003920      0x164 build/offsets/1252.o
+                0x0000000000003920                offsets_1252
+ *fill*         0x0000000000003a84       0x1c 
+ .payload_rdata
+                0x0000000000003aa0      0x164 build/offsets/1300.o
+                0x0000000000003aa0                offsets_1300
+ *fill*         0x0000000000003c04       0x1c 
+ .payload_rdata
+                0x0000000000003c20      0x164 build/offsets/1302.o
+                0x0000000000003c20                offsets_1302
+ *fill*         0x0000000000003d84       0x1c 
+ .payload_rdata
+                0x0000000000003da0      0x164 build/offsets/1304.o
+                0x0000000000003da0                offsets_1304
+ *fill*         0x0000000000003f04       0x1c 
+ .payload_rdata
+                0x0000000000003f20      0x164 build/offsets/1350.o
+                0x0000000000003f20                offsets_1350
+ *fill*         0x0000000000004084       0x1c 
+ .payload_rdata
+                0x00000000000040a0      0x164 build/offsets/1352.o
+                0x00000000000040a0                offsets_1352
+ *fill*         0x0000000000004204       0x1c 
+ .payload_rdata
+                0x0000000000004220      0x164 build/offsets/1400.o
+                0x0000000000004220                offsets_1400
+ *fill*         0x0000000000004384       0x1c 
+ .payload_rdata
+                0x00000000000043a0      0x164 build/offsets/1402.o
+                0x00000000000043a0                offsets_1402
+ *fill*         0x0000000000004504       0x1c 
+ .payload_rdata
+                0x0000000000004520      0x164 build/offsets/1404.o
+                0x0000000000004520                offsets_1404
+ *fill*         0x0000000000004684       0x1c 
+ .payload_rdata
+                0x00000000000046a0      0x164 build/offsets/474.o
+                0x00000000000046a0                offsets_474
+ *fill*         0x0000000000004804       0x1c 
+ .payload_rdata
+                0x0000000000004820      0x164 build/offsets/500.o
+                0x0000000000004820                offsets_500
+ *fill*         0x0000000000004984       0x1c 
+ .payload_rdata
+                0x00000000000049a0      0x164 build/offsets/501.o
+                0x00000000000049a0                offsets_501
+ *fill*         0x0000000000004b04       0x1c 
+ .payload_rdata
+                0x0000000000004b20      0x164 build/offsets/503.o
+                0x0000000000004b20                offsets_503
+ *fill*         0x0000000000004c84       0x1c 
+ .payload_rdata
+                0x0000000000004ca0      0x164 build/offsets/505.o
+                0x0000000000004ca0                offsets_505
+ *fill*         0x0000000000004e04       0x1c 
+ .payload_rdata
+                0x0000000000004e20      0x164 build/offsets/507.o
+                0x0000000000004e20                offsets_507
+ *fill*         0x0000000000004f84       0x1c 
+ .payload_rdata
+                0x0000000000004fa0      0x164 build/offsets/550.o
+                0x0000000000004fa0                offsets_550
+ *fill*         0x0000000000005104       0x1c 
+ .payload_rdata
+                0x0000000000005120      0x164 build/offsets/553.o
+                0x0000000000005120                offsets_553
+ *fill*         0x0000000000005284       0x1c 
+ .payload_rdata
+                0x00000000000052a0      0x164 build/offsets/555.o
+                0x00000000000052a0                offsets_555
+ *fill*         0x0000000000005404       0x1c 
+ .payload_rdata
+                0x0000000000005420      0x164 build/offsets/556.o
+                0x0000000000005420                offsets_556
+ *fill*         0x0000000000005584       0x1c 
+ .payload_rdata
+                0x00000000000055a0      0x164 build/offsets/600.o
+                0x00000000000055a0                offsets_600
+ *fill*         0x0000000000005704       0x1c 
+ .payload_rdata
+                0x0000000000005720      0x164 build/offsets/602.o
+                0x0000000000005720                offsets_602
+ *fill*         0x0000000000005884       0x1c 
+ .payload_rdata
+                0x00000000000058a0      0x164 build/offsets/620.o
+                0x00000000000058a0                offsets_620
+ *fill*         0x0000000000005a04       0x1c 
+ .payload_rdata
+                0x0000000000005a20      0x164 build/offsets/650.o
+                0x0000000000005a20                offsets_650
+ *fill*         0x0000000000005b84       0x1c 
+ .payload_rdata
+                0x0000000000005ba0      0x164 build/offsets/651.o
+                0x0000000000005ba0                offsets_651
+ *fill*         0x0000000000005d04       0x1c 
+ .payload_rdata
+                0x0000000000005d20      0x164 build/offsets/670.o
+                0x0000000000005d20                offsets_670
+ *fill*         0x0000000000005e84       0x1c 
+ .payload_rdata
+                0x0000000000005ea0      0x164 build/offsets/671.o
+                0x0000000000005ea0                offsets_671
+ *fill*         0x0000000000006004       0x1c 
+ .payload_rdata
+                0x0000000000006020      0x164 build/offsets/672.o
+                0x0000000000006020                offsets_672
+ *fill*         0x0000000000006184       0x1c 
+ .payload_rdata
+                0x00000000000061a0      0x164 build/offsets/700.o
+                0x00000000000061a0                offsets_700
+ *fill*         0x0000000000006304       0x1c 
+ .payload_rdata
+                0x0000000000006320      0x164 build/offsets/701.o
+                0x0000000000006320                offsets_701
+ *fill*         0x0000000000006484       0x1c 
+ .payload_rdata
+                0x00000000000064a0      0x164 build/offsets/702.o
+                0x00000000000064a0                offsets_702
+ *fill*         0x0000000000006604       0x1c 
+ .payload_rdata
+                0x0000000000006620      0x164 build/offsets/750.o
+                0x0000000000006620                offsets_750
+ *fill*         0x0000000000006784       0x1c 
+ .payload_rdata
+                0x00000000000067a0      0x164 build/offsets/751.o
+                0x00000000000067a0                offsets_751
+ *fill*         0x0000000000006904       0x1c 
+ .payload_rdata
+                0x0000000000006920      0x164 build/offsets/755.o
+                0x0000000000006920                offsets_755
+ *fill*         0x0000000000006a84       0x1c 
+ .payload_rdata
+                0x0000000000006aa0      0x164 build/offsets/800.o
+                0x0000000000006aa0                offsets_800
+ *fill*         0x0000000000006c04       0x1c 
+ .payload_rdata
+                0x0000000000006c20      0x164 build/offsets/801.o
+                0x0000000000006c20                offsets_801
+ *fill*         0x0000000000006d84       0x1c 
+ .payload_rdata
+                0x0000000000006da0      0x164 build/offsets/803.o
+                0x0000000000006da0                offsets_803
+ *fill*         0x0000000000006f04       0x1c 
+ .payload_rdata
+                0x0000000000006f20      0x164 build/offsets/850.o
+                0x0000000000006f20                offsets_850
+ *fill*         0x0000000000007084       0x1c 
+ .payload_rdata
+                0x00000000000070a0      0x164 build/offsets/852.o
+                0x00000000000070a0                offsets_852
+ *fill*         0x0000000000007204       0x1c 
+ .payload_rdata
+                0x0000000000007220      0x164 build/offsets/900.o
+                0x0000000000007220                offsets_900
+ *fill*         0x0000000000007384       0x1c 
+ .payload_rdata
+                0x00000000000073a0      0x164 build/offsets/903.o
+                0x00000000000073a0                offsets_903
+ *fill*         0x0000000000007504       0x1c 
+ .payload_rdata
+                0x0000000000007520      0x164 build/offsets/904.o
+                0x0000000000007520                offsets_904
+ *fill*         0x0000000000007684       0x1c 
+ .payload_rdata
+                0x00000000000076a0      0x164 build/offsets/950.o
+                0x00000000000076a0                offsets_950
+ *fill*         0x0000000000007804       0x1c 
+ .payload_rdata
+                0x0000000000007820      0x164 build/offsets/951.o
+                0x0000000000007820                offsets_951
+ *fill*         0x0000000000007984       0x1c 
+ .payload_rdata
+                0x00000000000079a0      0x164 build/offsets/960.o
+                0x00000000000079a0                offsets_960
+ *fill*         0x0000000000007b04       0x1c 
+ .payload_rdata
+                0x0000000000007b20      0x2a0 build/fpkg.o
+ .rodata.str1.1
+                0x0000000000007dc0      0x1fb build/fself.o
+                                          0xc (size before relaxing)
+ *fill*         0x0000000000007fbb        0x5 
+ .payload_rdata
+                0x0000000000007fc0      0x128 build/fself.o
+ .rodata.str1.1
+                0x00000000000080e8        0x0 build/hooks.o
+                                         0xef (size before relaxing)
+ .rodata.str1.1
+                0x00000000000080e8        0x0 build/main.o
+                                         0x19 (size before relaxing)
+ .rodata        0x00000000000080e8       0x20 build/offsets_file.o
+ .rodata        0x0000000000008108       0x39 build/patch.o
+ .rodata.str1.1
+                0x0000000000008141        0x0 build/patch.o
+                                         0xee (size before relaxing)
+                0x0000000000008148                . = ALIGN (0x8)
+ *fill*         0x0000000000008141        0x7 
+
+.payload_data   0x0000000000008148        0x0
+ *(.payload_data)
+                0x0000000000008148                . = ALIGN (0x8)
+
+.payload_bss    0x0000000000008160      0x1d8
+ *(.payload_bss)
+ .payload_bss   0x0000000000008160      0x1d8 build/main.o
+                0x0000000000008160                sys_dynlib_dlsym
+                0x0000000000008168                sys_dynlib_load_prx
+                0x0000000000008170                proc_rwmem
+                0x0000000000008178                vm_map_lookup_entry
+                0x0000000000008180                vm_map_unlock_read
+                0x0000000000008188                vm_map_lock_read
+                0x0000000000008190                vmspace_free
+                0x0000000000008198                vmspace_acquire_ref
+                0x00000000000081a0                sceSblKeymgrSmCallfunc
+                0x00000000000081a8                sceSblKeymgrCleartKey
+                0x00000000000081b0                sceSblKeymgrSetKeyForPfs
+                0x00000000000081b8                sceSblKeymgrSetKeyStorage
+                0x00000000000081c0                sceSblPfsSetKeys
+                0x00000000000081c8                sceSblDriverSendMsg_0
+                0x00000000000081d0                AesCbcCfb128Decrypt
+                0x00000000000081d8                AesCbcCfb128Encrypt
+                0x00000000000081e0                Sha256Hmac
+                0x00000000000081e8                RsaesPkcs1v15Dec2048CRT
+                0x00000000000081f0                sceSblAuthMgrVerifyHeader
+                0x00000000000081f8                _sceSblAuthMgrSmStart
+                0x0000000000008200                _sceSblAuthMgrGetSelfInfo
+                0x0000000000008208                sceSblAuthMgrSmIsLoadable2
+                0x0000000000008210                sceSblServiceMailbox
+                0x0000000000008218                sceSblACMgrGetPathId
+                0x0000000000008220                SYSENT
+                0x0000000000008228                FPU_CTX
+                0x0000000000008230                SBL_KEYMGR_BUF_GVA
+                0x0000000000008238                SBL_KEYMGR_BUF_VA
+                0x0000000000008240                SBL_KEYMGR_KEY_RBTREE
+                0x0000000000008248                SBL_KEYMGR_KEY_SLOTS
+                0x0000000000008250                SBL_PFS_SX
+                0x0000000000008258                SBL_DRIVER_MAPPED_PAGES
+                0x0000000000008260                ALLPROC
+                0x0000000000008268                MINI_SYSCORE_SELF_BINARY
+                0x0000000000008270                M_TEMP
+                0x0000000000008278                eventhandler_register
+                0x0000000000008280                eventhandler_register_old
+                0x0000000000008288                printf
+                0x0000000000008290                strlen
+                0x0000000000008298                memset
+                0x00000000000082a0                memcpy
+                0x00000000000082a8                fpu_kern_leave
+                0x00000000000082b0                fpu_kern_enter
+                0x00000000000082b8                strstr
+                0x00000000000082c0                free
+                0x00000000000082c8                malloc
+                0x00000000000082d0                _sx_xunlock
+                0x00000000000082d8                _sx_xlock
+                0x00000000000082e0                memcmp
+                0x0000000000008300                config
+                0x000000000000832c                fw_version
+                0x0000000000008330                fw_offsets
+                0x0000000000008338                . = ALIGN (0x8)
+                0x0000000000100000                . = 0x100000
+
+.data           0x0000000000100000        0x0
+ *(.data)
+ .data          0x0000000000100000        0x0 build/offsets/1000.o
+ .data          0x0000000000100000        0x0 build/offsets/1001.o
+ .data          0x0000000000100000        0x0 build/offsets/1050.o
+ .data          0x0000000000100000        0x0 build/offsets/1070.o
+ .data          0x0000000000100000        0x0 build/offsets/1071.o
+ .data          0x0000000000100000        0x0 build/offsets/1100.o
+ .data          0x0000000000100000        0x0 build/offsets/1102.o
+ .data          0x0000000000100000        0x0 build/offsets/1150.o
+ .data          0x0000000000100000        0x0 build/offsets/1152.o
+ .data          0x0000000000100000        0x0 build/offsets/1200.o
+ .data          0x0000000000100000        0x0 build/offsets/1202.o
+ .data          0x0000000000100000        0x0 build/offsets/1250.o
+ .data          0x0000000000100000        0x0 build/offsets/1252.o
+ .data          0x0000000000100000        0x0 build/offsets/1300.o
+ .data          0x0000000000100000        0x0 build/offsets/1302.o
+ .data          0x0000000000100000        0x0 build/offsets/1304.o
+ .data          0x0000000000100000        0x0 build/offsets/1350.o
+ .data          0x0000000000100000        0x0 build/offsets/1352.o
+ .data          0x0000000000100000        0x0 build/offsets/1400.o
+ .data          0x0000000000100000        0x0 build/offsets/1402.o
+ .data          0x0000000000100000        0x0 build/offsets/1404.o
+ .data          0x0000000000100000        0x0 build/offsets/474.o
+ .data          0x0000000000100000        0x0 build/offsets/500.o
+ .data          0x0000000000100000        0x0 build/offsets/501.o
+ .data          0x0000000000100000        0x0 build/offsets/503.o
+ .data          0x0000000000100000        0x0 build/offsets/505.o
+ .data          0x0000000000100000        0x0 build/offsets/507.o
+ .data          0x0000000000100000        0x0 build/offsets/550.o
+ .data          0x0000000000100000        0x0 build/offsets/553.o
+ .data          0x0000000000100000        0x0 build/offsets/555.o
+ .data          0x0000000000100000        0x0 build/offsets/556.o
+ .data          0x0000000000100000        0x0 build/offsets/600.o
+ .data          0x0000000000100000        0x0 build/offsets/602.o
+ .data          0x0000000000100000        0x0 build/offsets/620.o
+ .data          0x0000000000100000        0x0 build/offsets/650.o
+ .data          0x0000000000100000        0x0 build/offsets/651.o
+ .data          0x0000000000100000        0x0 build/offsets/670.o
+ .data          0x0000000000100000        0x0 build/offsets/671.o
+ .data          0x0000000000100000        0x0 build/offsets/672.o
+ .data          0x0000000000100000        0x0 build/offsets/700.o
+ .data          0x0000000000100000        0x0 build/offsets/701.o
+ .data          0x0000000000100000        0x0 build/offsets/702.o
+ .data          0x0000000000100000        0x0 build/offsets/750.o
+ .data          0x0000000000100000        0x0 build/offsets/751.o
+ .data          0x0000000000100000        0x0 build/offsets/755.o
+ .data          0x0000000000100000        0x0 build/offsets/800.o
+ .data          0x0000000000100000        0x0 build/offsets/801.o
+ .data          0x0000000000100000        0x0 build/offsets/803.o
+ .data          0x0000000000100000        0x0 build/offsets/850.o
+ .data          0x0000000000100000        0x0 build/offsets/852.o
+ .data          0x0000000000100000        0x0 build/offsets/900.o
+ .data          0x0000000000100000        0x0 build/offsets/903.o
+ .data          0x0000000000100000        0x0 build/offsets/904.o
+ .data          0x0000000000100000        0x0 build/offsets/950.o
+ .data          0x0000000000100000        0x0 build/offsets/951.o
+ .data          0x0000000000100000        0x0 build/offsets/960.o
+ .data          0x0000000000100000        0x0 build/fpkg.o
+ .data          0x0000000000100000        0x0 build/fself.o
+ .data          0x0000000000100000        0x0 build/hooks.o
+ .data          0x0000000000100000        0x0 build/main.o
+ .data          0x0000000000100000        0x0 build/offsets_file.o
+ .data          0x0000000000100000        0x0 build/patch.o
+                0x0000000000100000                . = ALIGN (0x8)
+
+.bss            0x0000000000100000        0x0
+ *(.bss)
+ .bss           0x0000000000100000        0x0 build/offsets/1000.o
+ .bss           0x0000000000100000        0x0 build/offsets/1001.o
+ .bss           0x0000000000100000        0x0 build/offsets/1050.o
+ .bss           0x0000000000100000        0x0 build/offsets/1070.o
+ .bss           0x0000000000100000        0x0 build/offsets/1071.o
+ .bss           0x0000000000100000        0x0 build/offsets/1100.o
+ .bss           0x0000000000100000        0x0 build/offsets/1102.o
+ .bss           0x0000000000100000        0x0 build/offsets/1150.o
+ .bss           0x0000000000100000        0x0 build/offsets/1152.o
+ .bss           0x0000000000100000        0x0 build/offsets/1200.o
+ .bss           0x0000000000100000        0x0 build/offsets/1202.o
+ .bss           0x0000000000100000        0x0 build/offsets/1250.o
+ .bss           0x0000000000100000        0x0 build/offsets/1252.o
+ .bss           0x0000000000100000        0x0 build/offsets/1300.o
+ .bss           0x0000000000100000        0x0 build/offsets/1302.o
+ .bss           0x0000000000100000        0x0 build/offsets/1304.o
+ .bss           0x0000000000100000        0x0 build/offsets/1350.o
+ .bss           0x0000000000100000        0x0 build/offsets/1352.o
+ .bss           0x0000000000100000        0x0 build/offsets/1400.o
+ .bss           0x0000000000100000        0x0 build/offsets/1402.o
+ .bss           0x0000000000100000        0x0 build/offsets/1404.o
+ .bss           0x0000000000100000        0x0 build/offsets/474.o
+ .bss           0x0000000000100000        0x0 build/offsets/500.o
+ .bss           0x0000000000100000        0x0 build/offsets/501.o
+ .bss           0x0000000000100000        0x0 build/offsets/503.o
+ .bss           0x0000000000100000        0x0 build/offsets/505.o
+ .bss           0x0000000000100000        0x0 build/offsets/507.o
+ .bss           0x0000000000100000        0x0 build/offsets/550.o
+ .bss           0x0000000000100000        0x0 build/offsets/553.o
+ .bss           0x0000000000100000        0x0 build/offsets/555.o
+ .bss           0x0000000000100000        0x0 build/offsets/556.o
+ .bss           0x0000000000100000        0x0 build/offsets/600.o
+ .bss           0x0000000000100000        0x0 build/offsets/602.o
+ .bss           0x0000000000100000        0x0 build/offsets/620.o
+ .bss           0x0000000000100000        0x0 build/offsets/650.o
+ .bss           0x0000000000100000        0x0 build/offsets/651.o
+ .bss           0x0000000000100000        0x0 build/offsets/670.o
+ .bss           0x0000000000100000        0x0 build/offsets/671.o
+ .bss           0x0000000000100000        0x0 build/offsets/672.o
+ .bss           0x0000000000100000        0x0 build/offsets/700.o
+ .bss           0x0000000000100000        0x0 build/offsets/701.o
+ .bss           0x0000000000100000        0x0 build/offsets/702.o
+ .bss           0x0000000000100000        0x0 build/offsets/750.o
+ .bss           0x0000000000100000        0x0 build/offsets/751.o
+ .bss           0x0000000000100000        0x0 build/offsets/755.o
+ .bss           0x0000000000100000        0x0 build/offsets/800.o
+ .bss           0x0000000000100000        0x0 build/offsets/801.o
+ .bss           0x0000000000100000        0x0 build/offsets/803.o
+ .bss           0x0000000000100000        0x0 build/offsets/850.o
+ .bss           0x0000000000100000        0x0 build/offsets/852.o
+ .bss           0x0000000000100000        0x0 build/offsets/900.o
+ .bss           0x0000000000100000        0x0 build/offsets/903.o
+ .bss           0x0000000000100000        0x0 build/offsets/904.o
+ .bss           0x0000000000100000        0x0 build/offsets/950.o
+ .bss           0x0000000000100000        0x0 build/offsets/951.o
+ .bss           0x0000000000100000        0x0 build/offsets/960.o
+ .bss           0x0000000000100000        0x0 build/fpkg.o
+ .bss           0x0000000000100000        0x0 build/fself.o
+ .bss           0x0000000000100000        0x0 build/hooks.o
+ .bss           0x0000000000100000        0x0 build/main.o
+ .bss           0x0000000000100000        0x0 build/offsets_file.o
+ .bss           0x0000000000100000        0x0 build/patch.o
+                0x0000000000100000                . = ALIGN (0x8)
+
+/DISCARD/
+ *(*)
+OUTPUT(temp.t elf64-x86-64)

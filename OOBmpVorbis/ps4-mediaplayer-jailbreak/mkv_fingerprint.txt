@@ -1,0 +1,1 @@
+6:becore.elf is estimated to load in 0x80000000-0x90000000 at 2MB alignment.
