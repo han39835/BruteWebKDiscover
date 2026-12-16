@@ -261,7 +261,6 @@ BECORE_BASE.
 - USB (FAT32) with `hen1404.bin` at `/hen1404.bin` (for when the kernel stage works)
 
 ## How to run the discovery stage
-
 # On your PC:
 cd serve/
 python3 server.py
@@ -272,14 +271,15 @@ python3 server.py
 # The JS will read libkernelBase, verify magic numbers, display addresses.
 # Screenshot the 30-second pause for the address readout.
 
-# Generate the exploit MKV (you need BECORE_BASE):
+How to run the OOB MKV (when you have BECORE_BASE)
+
+```# Generate the exploit MKV (you need BECORE_BASE):```
 python OOBmpVorbis/ps4-mediaplayer-jailbreak/subdivGen.py <BECORE_BASE> exploit.mkv
 
 # Serve the MKV via the same HTTP server:
 # PS4 Media Player → open the MKV from your server
 # If BECORE_BASE is correct: shellcode → TCP callback to your PC on port 9091
-# If wrong: spin (no callback) or CE (clean exit)   
-
+# If wrong: spin (no callback) or CE (clean exit)``` 
 
 What's confirmed vs. what's not
 Item	Status
