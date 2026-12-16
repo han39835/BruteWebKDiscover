@@ -1,6 +1,7 @@
 # BruteWebKDiscover
 
-PS4 FW 14.04 — WebKit-based discovery and surface testing for the Media Player (becore.elf) OOB path.
+PS4 FW 14.04 — WebKit-based discovery and surface testing for the Media Player
+(becore.elf) OOB path.
 
 **Status: Discovery-phase. Not a working jailbreak.** The JS stage reads kernel
 addresses and verifies magic numbers on a live 14.04 console. The kernel
@@ -21,86 +22,6 @@ structurally dead on 14.04. The Media Player OOB is the one path still open,
 and it needs that one number.
 
 ---
-## Full Chain — How HEN Actually Gets Loaded
-
-This is NOT a single script. It's a pipeline with 4 stages. Each stage
-depends on the previous one. If any link breaks, HEN does not load.
-┌─────────────────────────────────────────────────────────────────┐
-│ STAGE 1: GENERATE (your PC) │
-│ │
-│ python gen_bruteforce.py │
-│ → outputs subdiv_mkv/*.mkv (75× A_VORBIS tracks each) │
-│ → each MKV targets a different candidate ASLR base │
-│ │
-│ You need to pick ONE MKV (or sweep them all via USB) │
-└────────────────────────────┬────────────────────────────────────┘
-│
-▼
-┌─────────────────────────────────────────────────────────────────┐
-│ STAGE 2: DELIVER (PS4) │
-│ │
-│ Put the chosen .mkv on a FAT32 USB stick │
-│ → PS4 → Media Player → open the MKV │
-│ │
-│ The PS4's Vorbis parser loads all 75 tracks into the heap. │
-│ Track 75 overflows outer_ctx + 0x308 → corrupts vtable ptr. │
-│ (The PS4 does NOT need to "play" the audio. Loading is enough.)│
-└────────────────────────────┬────────────────────────────────────┘
-│
-▼
-┌─────────────────────────────────────────────────────────────────┐
-│ STAGE 3: EXPLOIT (inside PS4 userland) │
-│ │
-│ Next virtual call → hits corrupted vtable slot 14 (+0x70) │
-│ → jumps to call rbx gadget (becore.elf + 0xa9ed) │
-│ → ROP chain fires: │
-│ • writes BOOTSTRAP_1404 (142 bytes) to kernel space │
-│ • patches LSTAR MSR → userland can now execute kernel code│
-│ │
-│ ⚠️ If ASLR base was wrong: nothing happens. PS4 is fine. │
-│ You just try the next MKV from the brute set. │
-└────────────────────────────┬────────────────────────────────────┘
-│
-▼
-┌─────────────────────────────────────────────────────────────────┐
-│ STAGE 4: HEN (kernel → userland) │
-│ │
-│ Kernel shellcode (now running via LSTAR redirect): │
-│ • reads /dev/mmcblk0p2 (USB) │
-│ • finds hen1404.bin at root of FAT32 │
-│ • maps it into kernel space │
-│ • calls its entry point │
-│ │
-│ HEN is now running. PS4 is jailbroken. │
-└─────────────────────────────────────────────────────────────────┘   
-
-## What you actually do (in order)
-
-1. **Generate** the brute set on your PC
-2. **USB stick** (FAT32) with:
-   - One (or several) `.mkv` files from `subdiv_mkv/`
-   - `hen1404.bin` at the root of the stick
-3. **Plug USB into PS4** (on FW 14.04, NOT 14.05)
-4. **Open Media Player** → open the MKV
-5. **If it works:** PS4 reboots into HEN
-6. **If it doesn't:** try the next MKV. Repeat until one hits the correct ASLR base.
-
-## What you do NOT need
-
-- No TCP listener (that was for diagnostics only)
-- No network
-- No DLNA
-- No "running" the PS4 in any special mode
-- No patching the PS4 filesystem beforehand
-
-## What CAN go wrong
-
-| Symptom | Cause |
-|---------|-------|
-| PS4 plays the MKV normally, nothing happens | Wrong ASLR base. Try next MKV. |
-| PS4 crashes / reboots to PS UI | Partial hit — ROP fired but LSTAR patch failed. MSR offset may be wrong for your console. |
-| PS4 shows "unsupported file" | MKV container is malformed. Regenerate. |
-| HEN doesn't load after successful exploit | `hen1404.bin` missing from USB root, or wrong filename. |   
 
 ## What the OOB work actually did
 
@@ -119,15 +40,91 @@ number the exploit needs.
 
 ---
 
+## Design Model (architectural driver for all projects in this repo)
+
+The technical work in this repo is driven by a specific model of how
+deterministic computation should work on parallel hardware. This is not a
+"philosophy" section — it's the design constraint that determines what code
+is valid and what is garbage.
+
+### Core principles
+
+1. **Single-threaded is the anti-pattern, not the reference.** Describing
+   parallel work as a sequential replay is the emulation. The work was never
+   single-thread. A single-thread "replay" produces a *different* (slower,
+   divergent) result — it's irreproducible by definition, not just hard.
+
+2. **Async is a path, not an event.** The parallel hardware executes work on a
+   physical path. The output is the value that *returns from within the
+   single-thread loop* — the loop collects, it doesn't compute. Successive
+   passes through the path are **learned and efficientized** — each pass is
+   faster than the last.
+
+3. **Asymmetric redundancy.** Two paths exist:
+   - **Stable path** (e.g., RDNA2): cannot panic. The reference. The clock.
+   - **Experimental path** (e.g., RDNA3/RDNA4): can panic. Allowed to fail.
+   The check is: *is the experimental path in panic?* If yes → fall back to
+   stable. If no → take the result.
+
+4. **2× information per pass.** Every pass produces:
+   - (1) the result
+   - (2) the self-status (panic flag) of the experimental path
+   You get the answer **and** you get to know whether your own experimental
+   self is coherent, in the same tick. This is the **narcissism check**:
+   real-time self-reference against a stable reference.
+
+5. **The pool shrinks to the real path.** Any path that *emulates* (re-runs,
+   re-derives, reproduces the result single-thread) is garbage. The pool
+   collapses until only the path that *actually completed the work
+   asynchronously* remains.
+
+6. **All paths valid, take the fastest.** Determinism is not "force one path."
+   It's "all valid paths run, the fastest completion is the answer by
+   construction." No dispatch choice, no pool divergence — a race to
+   completion where the winner is the result.
+
+7. **Labels are placeholders until mapped.** "Consciousness," "emotion,"
+   "psychology" are nebulous pointers at the narcissism-check mechanism.
+   They are not scientific terms in this context. The mechanism is specific
+   (stable reference + experimental path + real-time self-status); the label
+   is what you'd use *after* the mapping is surfaced. Using the label now is
+   the same error as the shader pool: a finished name standing in for an
+   unmapped thing.
+
+### What this means for the code
+
+- **Valid:** Work that stays on the general, deterministic compute path where
+  the SMT identical-thread property applies (e.g., FSR 4's ML runs as standard
+  compute shaders, open/inspectable, replayable).
+- **Garbage:** Work that emulates parallel results on a single thread. Any
+  "optimization" that makes the emulation thicker (pipelining, batching,
+  async memcpy presented as synchronous) is adding divergence, not removing it.
+- **Narcissistic by definition:** Any system whose architecture *is* the
+  separation (HyPT bus, Tensor-core offload) — the self-reference is in the
+  act of separating. These should not be allowed to *emulate* the output of
+  the narcissism check (emotion, psychology) without having the mechanism.
+
+### The GPU-swap bug (concrete instance)
+
+The RDNA2↔RDNA3 swap is a 2-element pool. After the swap, the system
+**re-runs shader creation** (emulation) instead of **taking the fastest
+already-complete result**. The "bad shader" / "lost focus" symptom is the
+emulation result — the system tried to reproduce a completion that was never
+single-thread, and the reproduction is the divergent output. The fix in this
+model is not "force single-element dispatch" — it's **stop emulating, take
+the fastest valid completion.** The swap should not trigger a re-run at all.
+
+---
+
 ## What's in the repo
 
 | Path | What it is |
 |---|---|
 | `serve/` | The deployable: `server.py`, `index.html`, JS files |
-| `serve/afterglow-g.js` | Kernel-stage JS. Contains ROP gadgets, syscall stubs, HEN hook logic. **This is where the magic numbers live.** |
+| `serve/afterglow-g.js` | Kernel-stage JS. ROP gadgets, syscall stubs, HEN hook logic. **Magic numbers live here.** |
 | `serve/jb-g.js` | Userland exploit stage (WebKit heap grooming, type confusion) |
 | `serve/ps4_offsets.js` | All firmware-specific offsets (libkernel, WebKit, kernel structures) |
-| `serve/server.py` | HTTP server. Serves the exploit page + MKV files on port 8080 |
+| `serve/server.py` | HTTP server. Serves exploit page + MKV files on port 8080 |
 | `OOBmpVorbis/` | MKV generators (Vorbis track corruption → OOB write) |
 | `hen-installer/` | HEN installer C source (for when the kernel stage works) |
 | `hen-kpayload/` | Kernel payload C source (compiled into installer) |
@@ -140,18 +137,15 @@ Becore is **userland**, not a kernel process. It has:
 
 - **An 11 MB "door"** — the shared mapping between the media app (userland)
   and becore. This is where the MKV data lands before becore's parser reads it.
-- **A 657.3 MB "heap"** — becore's total process footprint. The decoder object,
-  the spray blobs, and the vtable all live here.
+- **A 657.3 MB "heap"** — becore's total process footprint. The decoder
+  object, the spray blobs, and the vtable all live here.
 
 The OOB write corrupts the decoder object inside this 657.3 MB heap. The fake
 vtable (your spray) also lives here. The `call rbx` gadget is in becore's
 `.text` — a separate region you need the base for.
 
-**The spray location is NOT known.** The 128-file sweep confirmed a spin at a
-specific address, but that address is the *heap* location of the spray blob,
-not a stable base. It moves with ASLR (bounded, ~1–16 MB roll on warm restart).
-You need `BECORE_BASE` (the `.text` base) to compute the gadget address. The
-spray address is a separate, unknown variable.
+**The spray location is NOT known.** It moves with ASLR (bounded, ~1–16 MB
+roll on warm restart). It is a separate, unknown variable from BECORE_BASE.
 
 ---
 
@@ -188,8 +182,7 @@ a known offset. That same read primitive is what you'd use to find becore.elf
 ## The becore.elf problem (the missing number)
 
 The OOB exploit works like this:
-
-75 corrupt Vorbis tracks in MKV
+   75 corrupt Vorbis tracks in MKV
 → becore parser overflows a decoder object (in the 657.3 MB heap)
 → 8-byte write hits the vtable pointer
 → vptr now points at your fake vtable (spray, in the heap)
@@ -269,7 +262,7 @@ BECORE_BASE.
 
 ## How to run the discovery stage
 
-```bash
+```bash```
 # On your PC:
 cd serve/
 python3 server.py
@@ -280,14 +273,14 @@ python3 server.py
 # The JS will read libkernelBase, verify magic numbers, display addresses.
 # Screenshot the 30-second pause for the address readout.
 
-How to run the OOB MKV (when you have BECORE_BASE)
 # Generate the exploit MKV (you need BECORE_BASE):
 python OOBmpVorbis/ps4-mediaplayer-jailbreak/subdivGen.py <BECORE_BASE> exploit.mkv
 
 # Serve the MKV via the same HTTP server:
 # PS4 Media Player → open the MKV from your server
 # If BECORE_BASE is correct: shellcode → TCP callback to your PC on port 9091
-# If wrong: spin (no callback) or CE (clean exit)
+# If wrong: spin (no callback) or CE (clean exit)   
+
 
 What's confirmed vs. what's not
 Item	Status
