@@ -234,4 +234,70 @@ ASLR behavior:
 - The roll moves the heap (decoder object, spray blobs). Does **not** move
   `.text` (code, gadgets).
 
----
+## What you can derive from the .js files
+
+If you open `serve/afterglow-g.js` and `serve/ps4_offsets.js`, you can extract:
+
+1. **All ROP gadgets** for the 14.04 kernel stage (offsets from libkernelBase).
+2. **Syscall stubs** (FreeBSD syscalls: `mprotect`, `mmap`, `open`, `read`).
+3. **HEN hook offsets** — the two `mountpfs` hook RVAs where GoldHEN patches.
+4. **Magic number offsets** — as documented above.
+5. **The full kernel address map** for 14.04.
+
+The JS is the **readable, inspectable** part. The C source is the kernel stage
+that **can't run yet**. The JS tells you what the kernel stage *needs*. The C
+code tells you what it *would do* if it ran. The gap between them is
+BECORE_BASE.
+
+
+## Requirements
+
+- PS4 on **FW 14.04** (do **not** update to 14.05+)
+- PC on the same LAN (for the HTTP server)
+- Python 3.8+ (for `server.py`)
+- USB (FAT32) with `hen1404.bin` at `/hen1404.bin` (for when the kernel stage works)
+
+## How to run the discovery stage
+# On your PC:
+cd serve/
+python3 server.py
+# Serves on port 8080
+
+# On your PS4:
+# Open browser → navigate to http://<your-pc-ip>:8080/<key>
+# The JS will read libkernelBase, verify magic numbers, display addresses.
+# Screenshot the 30-second pause for the address readout.
+
+How to run the OOB MKV (when you have BECORE_BASE)
+
+```# Generate the exploit MKV (you need BECORE_BASE):```
+python OOBmpVorbis/ps4-mediaplayer-jailbreak/subdivGen.py <BECORE_BASE> exploit.mkv
+
+```# Serve the MKV via the same HTTP server:```
+# PS4 Media Player → open the MKV from your server
+# If BECORE_BASE is correct: shellcode → TCP callback to your PC on port 9091
+# If wrong: spin (no callback) or CE (clean exit) 
+
+What's confirmed vs. what's not
+
+OOB write trigger (75 Vorbis tracks → vtable corruption)	✅ Confirmed (spin observed)
+call rbx gadget at becore.elf + 0xa9ed	✅ Confirmed (RE of becore.elf)
+Vtable slot 14 (+0x70) hijack	✅ Confirmed
+Magic numbers 1–3	✅ Confirmed (JS read)
+libkernelBase readable from JS	✅ Confirmed
+Kernel base at 0xFFFFFFFF80000000 (2 GB from top)	✅ Confirmed
+Becore is userland (11 MB door + 657.3 MB heap)	✅ Confirmed
+BECORE_BASE (becore.elf .text)	❌ Unknown. The missing number.
+Spray location (fake vtable in heap)	❌ Unknown. Moves with ASLR.
+HEN install on 14.04	❌ Busted. Kpayload doesn't execute.
+WebKit ROP on 14.04	❌ PT_DYNAMIC gate. Dead.
+Afterglow / apm_clone on 14.04	❌ Handler deleted. Dead.
+/dev/dce, kqueue UAF, AIO	❌ All dead on 14.04.
+
+References
+Upstream OOB exploit: https://github.com/idntusemodz/ps4-mediaplayer-jailbreak
+P8RA's 14.04 Media Player research: https://github.com/P8RA/PS4-Media-Player-Research
+idntusemodz's 14.04 WebKit testing: https://github.com/idntusemodz/14.04-Webkit-Testing
+PS4 payload SDK: https://github.com/Scene-Collective/ps4-payload-sdk
+ConsoleMods PS4 exploit chart: https://consolemods.org/wiki/PS4:Exploit_Chart
+
