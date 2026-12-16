@@ -262,7 +262,6 @@ BECORE_BASE.
 
 ## How to run the discovery stage
 
-```bash```
 # On your PC:
 cd serve/
 python3 server.py
