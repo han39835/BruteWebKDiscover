@@ -21,6 +21,86 @@ structurally dead on 14.04. The Media Player OOB is the one path still open,
 and it needs that one number.
 
 ---
+## Full Chain — How HEN Actually Gets Loaded
+
+This is NOT a single script. It's a pipeline with 4 stages. Each stage
+depends on the previous one. If any link breaks, HEN does not load.
+┌─────────────────────────────────────────────────────────────────┐
+│ STAGE 1: GENERATE (your PC) │
+│ │
+│ python gen_bruteforce.py │
+│ → outputs subdiv_mkv/*.mkv (75× A_VORBIS tracks each) │
+│ → each MKV targets a different candidate ASLR base │
+│ │
+│ You need to pick ONE MKV (or sweep them all via USB) │
+└────────────────────────────┬────────────────────────────────────┘
+│
+▼
+┌─────────────────────────────────────────────────────────────────┐
+│ STAGE 2: DELIVER (PS4) │
+│ │
+│ Put the chosen .mkv on a FAT32 USB stick │
+│ → PS4 → Media Player → open the MKV │
+│ │
+│ The PS4's Vorbis parser loads all 75 tracks into the heap. │
+│ Track 75 overflows outer_ctx + 0x308 → corrupts vtable ptr. │
+│ (The PS4 does NOT need to "play" the audio. Loading is enough.)│
+└────────────────────────────┬────────────────────────────────────┘
+│
+▼
+┌─────────────────────────────────────────────────────────────────┐
+│ STAGE 3: EXPLOIT (inside PS4 userland) │
+│ │
+│ Next virtual call → hits corrupted vtable slot 14 (+0x70) │
+│ → jumps to call rbx gadget (becore.elf + 0xa9ed) │
+│ → ROP chain fires: │
+│ • writes BOOTSTRAP_1404 (142 bytes) to kernel space │
+│ • patches LSTAR MSR → userland can now execute kernel code│
+│ │
+│ ⚠️ If ASLR base was wrong: nothing happens. PS4 is fine. │
+│ You just try the next MKV from the brute set. │
+└────────────────────────────┬────────────────────────────────────┘
+│
+▼
+┌─────────────────────────────────────────────────────────────────┐
+│ STAGE 4: HEN (kernel → userland) │
+│ │
+│ Kernel shellcode (now running via LSTAR redirect): │
+│ • reads /dev/mmcblk0p2 (USB) │
+│ • finds hen1404.bin at root of FAT32 │
+│ • maps it into kernel space │
+│ • calls its entry point │
+│ │
+│ HEN is now running. PS4 is jailbroken. │
+└─────────────────────────────────────────────────────────────────┘   
+
+## What you actually do (in order)
+
+1. **Generate** the brute set on your PC
+2. **USB stick** (FAT32) with:
+   - One (or several) `.mkv` files from `subdiv_mkv/`
+   - `hen1404.bin` at the root of the stick
+3. **Plug USB into PS4** (on FW 14.04, NOT 14.05)
+4. **Open Media Player** → open the MKV
+5. **If it works:** PS4 reboots into HEN
+6. **If it doesn't:** try the next MKV. Repeat until one hits the correct ASLR base.
+
+## What you do NOT need
+
+- No TCP listener (that was for diagnostics only)
+- No network
+- No DLNA
+- No "running" the PS4 in any special mode
+- No patching the PS4 filesystem beforehand
+
+## What CAN go wrong
+
+| Symptom | Cause |
+|---------|-------|
+| PS4 plays the MKV normally, nothing happens | Wrong ASLR base. Try next MKV. |
+| PS4 crashes / reboots to PS UI | Partial hit — ROP fired but LSTAR patch failed. MSR offset may be wrong for your console. |
+| PS4 shows "unsupported file" | MKV container is malformed. Regenerate. |
+| HEN doesn't load after successful exploit | `hen1404.bin` missing from USB root, or wrong filename. |   
 
 ## What the OOB work actually did
 
