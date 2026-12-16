@@ -251,7 +251,6 @@ that **can't run yet**. The JS tells you what the kernel stage *needs*. The C
 code tells you what it *would do* if it ran. The gap between them is
 BECORE_BASE.
 
----
 
 ## Requirements
 
@@ -276,13 +275,13 @@ How to run the OOB MKV (when you have BECORE_BASE)
 ```# Generate the exploit MKV (you need BECORE_BASE):```
 python OOBmpVorbis/ps4-mediaplayer-jailbreak/subdivGen.py <BECORE_BASE> exploit.mkv
 
-# Serve the MKV via the same HTTP server:
+```# Serve the MKV via the same HTTP server:```
 # PS4 Media Player → open the MKV from your server
 # If BECORE_BASE is correct: shellcode → TCP callback to your PC on port 9091
-# If wrong: spin (no callback) or CE (clean exit)``` 
+# If wrong: spin (no callback) or CE (clean exit) 
 
 What's confirmed vs. what's not
-Item	Status
+
 OOB write trigger (75 Vorbis tracks → vtable corruption)	✅ Confirmed (spin observed)
 call rbx gadget at becore.elf + 0xa9ed	✅ Confirmed (RE of becore.elf)
 Vtable slot 14 (+0x70) hijack	✅ Confirmed
@@ -303,3 +302,4 @@ P8RA's 14.04 Media Player research: https://github.com/P8RA/PS4-Media-Player-Res
 idntusemodz's 14.04 WebKit testing: https://github.com/idntusemodz/14.04-Webkit-Testing
 PS4 payload SDK: https://github.com/Scene-Collective/ps4-payload-sdk
 ConsoleMods PS4 exploit chart: https://consolemods.org/wiki/PS4:Exploit_Chart
+
